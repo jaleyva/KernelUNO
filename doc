@@ -1,0 +1,13 @@
+//https://www.beningo.com/152-task-scheduling-with-function-pointers/
+
+A simple round robin loop or a state of the art real-time operating system (RTOS). 
+
+One of the simplest approaches to task scheduling with function pointers is a cooperative scheduler.
+
+A cooperative scheduler is a glorified round robin loop with the ability to monitor system time and execute tasks at specific time intervals. 
+
+It executes a single task uninterrupted until it is completed before moving on to execute the next task. In other words, it does not support preemption which would allow a higher priority task to interrupt a lower priority task. A cooperative scheduler doesn’t allow priorities to be assigned to the task.
+
+There are three basic parameters that the scheduler requires each task to have in order to function; task interval, last time executed and the function that should be executed. The task interval defines how often the task should run. This interval should be defined in system time ticks and associated with a variable that is incremented at a constant rate by a timer. Caution should be taken when designing the system tick in order to ensure that the variable that is updated is written atomically. Timers are usually setup for the task with the shortest interval. This corresponds in most systems to system ticks of 1 or 10 milliseconds depending on the application and the resolution required. The LastTick variable contains the system tick from the last time the task was executed. The purpose of this is to allow the scheduler to calculate if it is time to run the task again. Finally, the scheduler needs to know what function to execute which it is provided through the use of a function pointer.
+
+
